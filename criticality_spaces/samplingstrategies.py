@@ -115,9 +115,3 @@ def latin_hypercube_sampling(bounds, n_samples, seed=42, as_array=False):
     scaled = qmc.scale(sample_unit, lower_bounds, upper_bounds)
 
     return scaled if as_array else [tuple(row) for row in scaled]
-
-
-def generate_samples(self, n_samples):
-    random_sampling(self.dimensions, n_samples)
-    latin_hypercube_sampling(self.dimensions, n_samples)
-    return

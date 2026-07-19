@@ -336,7 +336,10 @@ class Metrics:
         if not self.space.selected_points:
             return None  # No selected points
         for i, pt in enumerate(self.space.selected_points):
-            value = self.space.point_value_dict.get(pt)
+            if pt in self.space.point_value_dict:
+                value = self.space.point_value_dict[pt]
+            else:
+                value = self.space.get_values_for_points([pt], save_points=False)[0]
             if value is not None and value >= threshold:
                 return i + 1  # 1-based index for interpretability
 
@@ -365,12 +368,18 @@ class Metrics:
         if known_optimum == None:
             return None
 
-        # Fetch precomputed values from point_value_dict
-        selected_values = [
-            self.space.point_value_dict.get(pt)
-            for pt in self.space.selected_points
-            if pt in self.space.point_value_dict
-        ]
+        # Fetch precomputed values from point_value_dict where cached, else
+        # recompute (e.g. when the Space was built with
+        # active_point_value_dict=False, so off-grid selected points were
+        # never written into the cache in the first place).
+        selected_values = []
+        for pt in self.space.selected_points:
+            if pt in self.space.point_value_dict:
+                selected_values.append(self.space.point_value_dict[pt])
+            else:
+                selected_values.append(
+                    self.space.get_values_for_points([pt], save_points=False)[0]
+                )
 
         if not selected_values:
             logger.warning(

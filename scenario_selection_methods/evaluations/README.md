@@ -37,7 +37,7 @@ Run the evaluation pipeline from the `scenario_selection_methods/` directory:
 
 ```bash
 cd scenario_selection_methods
-python run_evaluation.py
+python main.py
 ```
 
 Output XLSX files are written automatically to the appropriate subfolder here based

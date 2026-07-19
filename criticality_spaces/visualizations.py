@@ -30,6 +30,7 @@ Usage:
 
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider
+from matplotlib.ticker import FormatStrFormatter
 import matplotlib
 
 matplotlib.rcParams['savefig.dpi'] = 600
@@ -170,7 +171,11 @@ class SpaceVisualizer:
             title = "3D Criticality Surface: 2D Variation"
 
         fig.update_layout(title=title, autosize=True,
-                        scene=dict(xaxis_title=f'Dimension {dim1+1}', yaxis_title=f'Dimension {dim2+1}', zaxis_title='Criticality'),
+                        scene=dict(
+                            xaxis=dict(title=f'Dimension {dim1+1}'),
+                            yaxis=dict(title=f'Dimension {dim2+1}'),
+                            zaxis=dict(title='Criticality', tickformat='.1f')
+                        ),
                         legend_title="Legend")
 
         if save_path is not None:
@@ -228,6 +233,10 @@ class SpaceVisualizer:
         ax.set_xlabel(f'Dimension {axis1+1}')
         ax.set_ylabel(f'Dimension {axis2+1}')
         ax.set_zlabel(f'Dimension {axis3+1}')
+        formatter = FormatStrFormatter('%.1f')
+        ax.xaxis.set_major_formatter(formatter)
+        ax.yaxis.set_major_formatter(formatter)
+        ax.zaxis.set_major_formatter(formatter)
         fig.colorbar(scatter, ax=ax, shrink=0.5, aspect=5)
         plt.title('3D Criticality Visualization in Selected Axes')
         plt.show()
@@ -291,6 +300,9 @@ class SpaceVisualizer:
 
         ax.set_xlabel(f"Dimension {dim1+1}")
         ax.set_ylabel(f"Dimension {dim2+1}")
+        formatter = FormatStrFormatter('%.1f')
+        ax.xaxis.set_major_formatter(formatter)
+        ax.yaxis.set_major_formatter(formatter)
         # ax.set_title("Top-Down 2D Criticality Map")
         plt.tight_layout()
 
@@ -449,8 +461,8 @@ class SpaceVisualizer:
         fig.update_layout(
             title="3D Discrete Class Surface with Selected Points",
             scene=dict(
-                xaxis_title=f'Dimension {dim1+1}',
-                yaxis_title=f'Dimension {dim2+1}',
+                xaxis=dict(title=f'Dimension {dim1+1}', tickformat='.1f'),
+                yaxis=dict(title=f'Dimension {dim2+1}', tickformat='.1f'),
                 zaxis_title="Class label"
             ),
             legend_title="Legend",

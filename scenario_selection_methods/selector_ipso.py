@@ -187,7 +187,6 @@ class IPSOSearchSelector(BaseSelector):
                 lbest[i] = positions[mask][neighbor_idx]
             else:
                 lbest[i] = positions[i]
-                print("No neighbors available")
         return lbest
 
     def _has_converged(self, positions):
@@ -292,7 +291,6 @@ class IPSOSearchSelector(BaseSelector):
             pbest_fitness[improved] = fitness[improved]
 
             if self._has_converged(positions):
-                print("Swarm converged — incrementing restart counter.")
                 convergence_counter += 1
                 if convergence_counter >= 3:
                     positions, velocities = self._initialize_particles()

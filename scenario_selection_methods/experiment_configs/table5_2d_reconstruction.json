@@ -1,0 +1,10 @@
+{
+  "_note": "Table 5 (Section 5.4): MSE, R^2 and F1 Coverage at a 0.6 threshold for 100 samples in a 2D space. CRITICALITY_THRESHOLDS left at the main.py default ([0.6]), which already matches the paper's stated threshold. N_RUNS=10 per Section 5.1.",
+  "METHOD_TO_EVALUATIONS": {
+    "idw": ["general", "model_reconstruction"],
+    "ann": ["general", "model_reconstruction"]
+  },
+  "DIMENSIONS": ["2D"],
+  "N_SELECT": 100,
+  "N_RUNS": 10
+}

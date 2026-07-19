@@ -14,7 +14,7 @@ Description:
 
 Usage:
     from functionloader import load_functions_from_json
-    fns = load_functions_from_json("Spaces/examples/example2dwnoise.json")
+    fns = load_functions_from_json("Spaces/generated_spaces/2D/6_2D.json")
     # or pass a pre-loaded dict:
     fns = load_functions_from_json(config_dict)
 """

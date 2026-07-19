@@ -1,0 +1,11 @@
+{
+  "_note": "Table 4 (Section 5.3): Criticality and Convergence Rate for 300 samples in a 4D space. N_RUNS=10 per Section 5.1's 'ten independent replications'. Matches the N_SELECT_DEFAULT/N_RUNS constants already used in real_vs_synthetic_ranking.py for the same method set.",
+  "METHOD_TO_EVALUATIONS": {
+    "random": ["general"],
+    "gpr": ["general", "extremum_search"],
+    "ipso": ["general", "extremum_search"]
+  },
+  "DIMENSIONS": ["4D"],
+  "N_SELECT": 300,
+  "N_RUNS": 10
+}

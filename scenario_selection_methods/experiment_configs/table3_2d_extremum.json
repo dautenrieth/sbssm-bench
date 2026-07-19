@@ -1,0 +1,10 @@
+{
+  "METHOD_TO_EVALUATIONS": {
+    "random": ["general"],
+    "gpr": ["general", "extremum_search"],
+    "ipso": ["general", "extremum_search"]
+  },
+  "DIMENSIONS": ["2D"],
+  "N_SELECT": 100,
+  "N_RUNS": 10
+}

@@ -13,13 +13,18 @@ Spaces/
 ├── space_comparison.py           — Clusters spaces and selects representative test cases
 ├── generation_config_files/      — JSON configuration files for each dimensionality
 ├── generated_spaces/             — Pre-generated spaces
+├── analysis/                     — Structural-realism analysis (real vs. synthetic surfaces)
+│   ├── structural_realism.py
+│   └── results/                  — Generated descriptor CSVs/TeX/Markdown summaries
 └── test_cases/
     └── 2D/
         ├── without_noise/        — Curated 2-D test cases (no noise primitive)
-        │   └── vis.py            — Interactive 3-D surface viewer
         └── with_noise/           — Same test cases with an additive Noise primitive
             └── vis.py            — Interactive 3-D surface viewer
 ```
+
+The same `with_noise/`/`without_noise/` split under `test_cases/` repeats for every
+generated dimensionality (`2D`, `3D`, `4D`, `6D`, `8D`, `10D`).
 
 ---
 
@@ -87,8 +92,31 @@ noisy variant).
 ## Visualising Test Cases
 
 ```bash
-cd criticality_spaces/Spaces/test_cases/2D/without_noise
+cd criticality_spaces/Spaces/test_cases/2D/with_noise
 python vis.py
 ```
 
 Renders an interactive 3-D surface plot for every JSON file in the current directory.
+`vis.py` only has to exist in one folder — it globs `*.json` in its current working
+directory, so it can be copied into any other `test_cases/<dim>/<variant>/` folder to
+visualise that folder's spaces instead.
+
+---
+
+## Structural Realism Analysis
+
+`analysis/structural_realism.py` computes structural descriptors (peak count,
+multimodality, boundary complexity, etc.) for both real DLR-derived criticality
+surfaces and the synthetic test-case spaces, then compares their distributions. This
+produces the paper's structural-realism figures — quantitative
+evidence that the synthetic spaces are structurally representative of real scenario
+data.
+
+```bash
+cd criticality_spaces/Spaces/analysis
+python structural_realism.py
+```
+
+Output: per-dimensionality (`_2D`/`_4D`) descriptor CSVs, TeX tables, and a Markdown
+summary in `results/`, plus `structural_realism_boxplots_{2D,4D}.{pdf,png}` written
+directly into `analysis/`.

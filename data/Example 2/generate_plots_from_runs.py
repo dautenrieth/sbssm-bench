@@ -77,7 +77,7 @@ else:
     df = pd.DataFrame(data)
     df.to_csv(output_file, index=False)
 
-# === PLOTTING FUNCTION (wie im zweiten Skript) ===
+# === PLOTTING FUNCTION ===
 def plot_3d_surface(
     df, x_col, y_col, z_col,
     x_label, y_label, z_label,
@@ -105,7 +105,7 @@ def plot_3d_surface(
     fig = plt.figure(figsize=(10, 7))
     ax = fig.add_subplot(111, projection="3d")
 
-    # alpha=1.0 vermeidet EPS-Transparenzprobleme
+    # alpha=1.0 avoids transparency artifacts when exporting to EPS
     surf = ax.plot_surface(X, Y, Z, cmap="viridis", edgecolor="none", alpha=1.0)
 
     ax.set_xlabel(x_label, labelpad=10)
@@ -121,7 +121,7 @@ def plot_3d_surface(
     if show_title:
         ax.set_title(f"{z_label} as a function of {x_label} and {y_label}")
 
-    # 3D + tight_layout ist oft unzuverlässig; bbox_inches='tight' ist wichtiger
+    # tight_layout is often unreliable for 3D axes; bbox_inches='tight' matters more
     base = os.path.splitext(filename)[0]
     
     for fmt in export_formats:
@@ -136,7 +136,6 @@ def plot_3d_surface(
 # === METRICS / AXES ===
 metrics = [
     "min_ttc",
-    "max_ttc_metric",
     "cri_metric",
     "dcpa",
     "tcpa",
@@ -145,13 +144,11 @@ metrics = [
 
 selected_parameters = ["scenario_boats_1_geopos_latitude", "boats_1_safetyradius"]
 
-# Labels (bitte anpassen; aktuell nur exemplarisch)
 labels = {
     "scenario_boats_1_geopos_latitude": r"Initial Latitude Obstacle, $\varphi$ (deg)",
     "boats_1_safetyradius": r"Size Obstacle, $r_s$ (m)",
 
     "min_ttc": r"Min. time-to-collision, TTC (s)",
-    "max_ttc_metric": r"Max. TTC metric (–)",
     "cri_metric": r"CRI metric (–)",
     "dcpa": r"DCPA (m)",
     "tcpa": r"TCPA (s)",
@@ -165,7 +162,7 @@ if not all(p in df.columns for p in selected_parameters):
 df[selected_parameters[0]] = df[selected_parameters[0]].astype(float)
 df[selected_parameters[1]] = df[selected_parameters[1]].astype(float)
 
-# Optional: auch Metriken numerisch machen (robuster bei CSV/JSON Artefakten)
+# Coerce metrics to numeric too (more robust against CSV/JSON quirks)
 for m in metrics:
     if m in df.columns:
         df[m] = pd.to_numeric(df[m], errors="coerce")
@@ -194,7 +191,7 @@ for combo in combinations:
         if metric not in df_filtered.columns:
             continue
 
-        # wenn das Z komplett NaN ist: skip (sonst hässliche leere Flächen)
+        # skip if Z is entirely NaN (otherwise produces an empty/broken surface)
         if df_filtered[metric].notna().sum() == 0:
             continue
 
@@ -209,7 +206,7 @@ for combo in combinations:
             labels.get(y, y),
             labels.get(metric, metric),
             filepath,
-            show_title=False,          # wie in deinem zweiten: standardmäßig aus
+            show_title=False,          # off by default
             show_colorbar=False,       # optional
             label_colorbar=False
         )

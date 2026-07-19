@@ -18,7 +18,7 @@ Description:
 Usage:
     from space import Space
     from functionloader import load_functions_from_json
-    fns = load_functions_from_json("Spaces/examples/example2dwnoise.json")
+    fns = load_functions_from_json("Spaces/generated_spaces/2D/6_2D.json")
     space = Space(dimensions=2, functions=fns, n_points=100,
                   criticality_thresholds=[0.3, 0.9])
     space.get_values_for_points(samples)
@@ -237,9 +237,9 @@ class Space:
                 )
                 calculated_values += function_values
 
-            if self.active_point_value_dict:
-                for idx, value in zip(indices, calculated_values):
-                    values[idx] = value
+            for idx, value in zip(indices, calculated_values):
+                values[idx] = value
+                if self.active_point_value_dict:
                     self.point_value_dict[rounded_points[idx]] = value
 
         return values

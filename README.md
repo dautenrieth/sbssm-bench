@@ -72,6 +72,12 @@ depend on the other modules.
 
 ---
 
+## Getting Started
+
+New to this codebase? See [`GETTING_STARTED.md`](GETTING_STARTED.md)
+for a step-by-step walkthrough: install, run the smallest example, run one
+selector, then run the full benchmark sweep.
+
 ## Reproducibility
 
 All synthetic spaces used in the paper are pre-generated and stored in
@@ -80,13 +86,19 @@ Generation configurations are in `criticality_spaces/Spaces/generation_config_fi
 Some evaluation results are stored as XLSX files in
 `scenario_selection_methods/evaluations/`. Summaries of different runs are provided on the second sheet.
 
-If you use this benchmark in your research, please cite the benchmark paper accordingly.
+For the full checklist — software versions, random seeds, parameter
+distributions, hardware environment, exact execution commands per paper
+table/figure, and instance/implementation availability — see
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+
+> **Citation:** If you use this software or any of the reported benchmark results in academic work, please cite both the accompanying publication describing the benchmark methodology and the specific archived version of the codebase used to produce your results. Citing the exact software version ensures reproducibility.
 
 ---
 
 ## Dependencies
 
-The codebase requires Python ≥ 3.9. Key dependencies:
+The codebase requires Python ≥ 3.9. Key dependencies (see
+[`requirements.txt`](requirements.txt) for version floors):
 
 ```
 numpy  scipy  scikit-learn  scikit-learn-extra  matplotlib  plotly  tqdm  torch  pandas  openpyxl
@@ -94,7 +106,7 @@ numpy  scipy  scikit-learn  scikit-learn-extra  matplotlib  plotly  tqdm  torch 
 
 Install via:
 ```bash
-pip install numpy scipy scikit-learn scikit-learn-extra matplotlib plotly tqdm torch pandas openpyxl
+pip install -r requirements.txt
 ```
 
 ## Disclaimer

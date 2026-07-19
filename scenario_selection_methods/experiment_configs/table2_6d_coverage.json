@@ -1,0 +1,11 @@
+{
+  "_note": "Table 2 (Section 5.2): 'Discrepancy and spatial entropy for 1000 samples in a 6D space.",
+  "METHOD_TO_EVALUATIONS": {
+    "random": ["general"],
+    "sobol": ["general"],
+    "lhs": ["general"]
+  },
+  "DIMENSIONS": ["6D"],
+  "N_SELECT": 1000,
+  "N_RUNS": 10
+}

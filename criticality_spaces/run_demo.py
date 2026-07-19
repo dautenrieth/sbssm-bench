@@ -16,7 +16,7 @@ Usage:
 
 Configuration (edit the variables in main()):
     - space_file_path   : JSON file defining the criticality function(s)
-                          (see Spaces/examples/ for templates)
+                          (see Spaces/generated_spaces/ for templates)
     - distribution_file_path : JSON file specifying input distributions
                           (see Distributions/ for templates)
     - n_points          : number of evaluation points per sample call
@@ -44,10 +44,8 @@ def main():
     base_path = Path(__file__).parent
 
     # --- Load criticality function(s) from JSON ---
-    # JSON schema: see Spaces/examples/example2dwnoise.json
     # Switch to a different file to test other scenario functions.
-    space_file_path = base_path / "Spaces" / "generated_spaces" / "2D" / "6_2D.json"
-    # space_file_path = base_path / 'Spaces' / 'test_cases' / '2D' / 'with_noise' / 'test_5_mirrored.json'
+    space_file_path = base_path / "Spaces" / "test_cases" / "2D" / "without_noise" / "test_1.json"
     function_instances = load_functions_from_json(space_file_path)
 
     # --- Load input distribution specification (optional) ---
@@ -74,7 +72,7 @@ def main():
     samples = ss.latin_hypercube_sampling(dimensions, n_samples=50)
 
     # --- Evaluate and analyse ---
-    space.get_values_for_points(samples)
+    # space.get_values_for_points(samples)
     # Optionally query density at a specific point:
     # joint_prob, axis_probs = space.get_density_for_point((5.0, 5.0, 5.0))
     space.metrics.run_metrics_suite(method_categories=["general"])
@@ -83,7 +81,7 @@ def main():
     # fixed_values: fix all but two dimensions for the 3-D surface plot;
     # set an entry to None to treat that axis as a free variable.
     space.visualizer.plot_3d_two_varied(
-        show_critplane=True, fixed_values=[None, None, 5]
+        show_critplane=False, fixed_values=[None, None, 5]
     )
     return
 

@@ -24,20 +24,24 @@ from selector_nndv import NNDVSelector
 from selector_gdnnas import GDNNASSelector
 
 
-def get_selector(name: str, space, n_select: int):
+def get_selector(name: str, space, n_select: int, **kwargs):
     """
     Instantiate and return the selector identified by ``name``.
 
     Parameters
     ----------
     name : str
-        Method key (case-insensitive for most entries). Supported values:
+        Method key (case-insensitive). Supported values:
         ``"random"``, ``"sobol"``, ``"lhs"``, ``"idw"``, ``"gpr"``,
         ``"ipso"``, ``"ann"``, ``"nndv"``, ``"gdnnas"``.
     space : Space
         The criticality space passed to the selector constructor.
     n_select : int
         Sample budget passed to the selector constructor.
+    **kwargs
+        Extra constructor keyword arguments forwarded as-is (e.g.
+        ``n_initial`` for NNDVSelector/GDNNASSelector). Unused by methods
+        whose constructor doesn't accept them.
 
     Returns
     -------
@@ -49,23 +53,24 @@ def get_selector(name: str, space, n_select: int):
     ValueError
         If ``name`` does not match any registered method.
     """
-    if name.lower() == "random":
-        return RandomSelector(space, n_select)
+    name = name.lower()
+    if name == "random":
+        return RandomSelector(space, n_select, **kwargs)
     elif name == "sobol":
-        return SobolSelector(space, n_select)
+        return SobolSelector(space, n_select, **kwargs)
     elif name == "lhs":
-        return LatinHypercubeSelector(space, n_select)
+        return LatinHypercubeSelector(space, n_select, **kwargs)
     elif name == "idw":
-        return IDWSelector(space, n_select)
+        return IDWSelector(space, n_select, **kwargs)
     elif name == "gpr":
-        return GPSTLSelector(space, n_select)
-    elif name.lower() == "ipso":
-        return IPSOSearchSelector(space, n_select)
-    elif name.lower() == "ann":
-        return ANNSelector(space, n_select)
-    elif name.lower() == "nndv":
-        return NNDVSelector(space, n_select)
-    elif name.lower() == "gdnnas":
-        return GDNNASSelector(space, n_select)
+        return GPSTLSelector(space, n_select, **kwargs)
+    elif name == "ipso":
+        return IPSOSearchSelector(space, n_select, **kwargs)
+    elif name == "ann":
+        return ANNSelector(space, n_select, **kwargs)
+    elif name == "nndv":
+        return NNDVSelector(space, n_select, **kwargs)
+    elif name == "gdnnas":
+        return GDNNASSelector(space, n_select, **kwargs)
     else:
         raise ValueError(f"Unknown selection method: {name}")

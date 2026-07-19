@@ -86,8 +86,9 @@ criticality surface.
 
 Supported types: `Gaussian`, `StaticHypercube`, `Ramp`, `Noise`, `Sinus`.
 
-See `Spaces/examples/` for annotated templates and `Spaces/generation_config_files/`
-for the configurations used to generate the benchmark spaces.
+See `Spaces/generated_spaces/2D/6_2D.json` for an example of the format and
+`Spaces/generation_config_files/` for the configurations used to generate the
+benchmark spaces.
 
 ---
 
@@ -158,3 +159,12 @@ beyond the modules listed above.
 **Integrated with `scenario_selection_methods/`:** A `Space` instance is passed
 directly to a selector. The selector calls `space.get_values_for_points()` internally;
 metrics are evaluated on the same `Space` object after the run.
+
+---
+
+## See also
+
+- [`Spaces/README.md`](Spaces/README.md) — pre-generated spaces, generation/curation
+  scripts, test-case visualisation, and the structural-realism analysis.
+- [`Distributions/README.md`](Distributions/README.md) — input-distribution spec format
+  (optional, future work).

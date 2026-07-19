@@ -1,0 +1,10 @@
+{
+  "_note": "Table 6 (Section 5.4): MSE, R^2 and F1 Coverage at the 0.6 threshold for 200 samples in a 3D space. N_RUNS=10",
+  "METHOD_TO_EVALUATIONS": {
+    "idw": ["general", "model_reconstruction"],
+    "ann": ["general", "model_reconstruction"]
+  },
+  "DIMENSIONS": ["3D"],
+  "N_SELECT": 200,
+  "N_RUNS": 10
+}

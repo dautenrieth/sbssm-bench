@@ -312,7 +312,7 @@ class GDNNASSelector(BaseSelector):
 
         selected_points = selected_points[: self.n_select]
         self.space.reset_selected_points()
-        a = self.space.get_values_for_points(
+        self.space.get_values_for_points(
             selected_points
         )  # Selected points are written in Space-Object
 

@@ -95,7 +95,7 @@ class GPSTLSelector(BaseSelector):
         noise_variance : float, optional
             Observation noise variance (alpha) passed to the GP (default 1e-4).
         vis : bool, optional
-            If True, render a GP prediction surface after selection (default False).
+            If True, render a GP prediction surface after selection (default True).
         """
         super().__init__(space, n_select)
         if n_initial is None:

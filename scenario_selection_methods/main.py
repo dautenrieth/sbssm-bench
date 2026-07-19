@@ -20,11 +20,19 @@ Usage:
     # Configure methods, dimensionalities, and budget via the constants at the
     # top of this file, then run:
     python main.py
+
+    # To exactly reproduce one of the paper's tables/figures instead, pass the
+    # path to one of the JSON files in experiment_configs/ as the sole
+    # argument. Keys present in the file override the matching module-level
+    # constant below; any key not present keeps its default. See
+    # REPRODUCIBILITY.md for the full paper-artifact -> config mapping.
+    python main.py experiment_configs/table4_4d_extremum.json
 """
 
 
 from pathlib import Path
 import sys
+import json
 import logging
 import re
 import time
@@ -63,15 +71,15 @@ TEST_ROOT = (
 )
 
 METHOD_TO_EVALUATIONS = {
-    # "random": ["general"],
-    # "lhs": ["general"],
-    # "sobol": ["general", "boundary_detection"],
-    # "nndv": ["general", "boundary_detection"],
-    # "gdnnas": ["general", "boundary_detection"],
-    # "idw": ["general", "model_reconstruction"],
-    # "ann": ["general", "model_reconstruction"],
+    "random": ["general"],
+    "lhs": ["general"],
+    "sobol": ["general", "boundary_detection"],
+    "nndv": ["general", "boundary_detection"],
+    "gdnnas": ["general", "boundary_detection"],
+    "idw": ["general", "model_reconstruction"],
+    "ann": ["general", "model_reconstruction"],
     "gpr": ["general", "extremum_search"],
-    # "ipso": ["general", "extremum_search"]
+    "ipso": ["general", "extremum_search"]
 }
 
 DIMENSIONS   = ["2D"]            # e.g. ["2D", "3D", "4D"]
@@ -81,6 +89,18 @@ N_POINTS               = 101
 N_SELECT               = 100    # or: next_power_of_two(9000)
 SPACE_BOUNDS           = (0, 10) # applied to every dimension
 CRITICALITY_THRESHOLDS = [0.6]
+
+# If a config path is given on the command line (see Usage above), its keys
+# override the module-level constants defined above. Keys it doesn't set keep
+# their default value, and running with no argument is unaffected.
+if len(sys.argv) > 1:
+    config_path = Path(sys.argv[1])
+    with open(config_path, "r") as f:
+        _overrides = json.load(f)
+    if "SPACE_BOUNDS" in _overrides:
+        _overrides["SPACE_BOUNDS"] = tuple(_overrides["SPACE_BOUNDS"])
+    globals().update(_overrides)
+    print(f"Loaded config overrides from {config_path}: {list(_overrides.keys())}")
 
 # ---------------------------------------------------------------------------
 
