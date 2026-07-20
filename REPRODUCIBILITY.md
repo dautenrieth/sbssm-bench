@@ -111,12 +111,11 @@ python main.py experiment_configs/table4_4d_extremum.json  # reproduces Table 4
 | Section 4.4/4.5, Figures X/Y (structural realism) | `python structural_realism.py` |
 | Section 5.6, Figure 12 (real vs. synthetic ranking) | `python real_vs_synthetic_ranking.py` |
 
-Selector name keys (case-sensitive in `factory.get_selector`, see
-[`factory.py`](scenario_selection_methods/factory.py)): use the lowercase
-forms `"random"`, `"sobol"`, `"lhs"`, `"idw"`, `"gpr"`, `"ipso"`, `"ann"`,
-`"nndv"`, `"gdnnas"` — some of these are matched case-sensitively (`"gpr"`,
-`"sobol"`, `"lhs"`, `"idw"`), so passing `"GPR"` as shown in an older README
-snippet will silently fail to match and raise instead.
+Selector name keys (see [`factory.py`](scenario_selection_methods/factory.py)):
+`"random"`, `"sobol"`, `"lhs"`, `"idw"`, `"gpr"`, `"ipso"`, `"ann"`,
+`"nndv"`, `"gdnnas"`. Matching is case-insensitive — inputs are normalized
+via `lower()` before dispatch, so `"GPR"` and `"gpr"` are equivalent. An
+unknown name raises a `ValueError`.
 
 ## 6. Availability of Benchmark Instances
 
