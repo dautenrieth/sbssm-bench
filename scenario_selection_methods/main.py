@@ -84,7 +84,7 @@ METHOD_TO_EVALUATIONS = {
 
 DIMENSIONS   = ["2D"]            # e.g. ["2D", "3D", "4D"]
 NOISE_TYPES  = ["without_noise"] # e.g. ["with_noise", "without_noise"]
-N_RUNS                 = 1
+N_RUNS                 = 10
 N_POINTS               = 101
 N_SELECT               = 100    # or: next_power_of_two(9000)
 SPACE_BOUNDS           = (0, 10) # applied to every dimension
@@ -313,16 +313,14 @@ def main():
                 logging.warning(f"Could not find path: {config_dir}")
                 continue
 
-            config_files = sorted(
-                config_dir.glob("*.json"), key=extract_test_number
-            )
+            config_files = sorted((f for f in config_dir.glob("*.json"))) # if extract_test_number(f) in (1, 5)), key=extract_test_number)
             for config_file in config_files:
                 functions = load_functions_from_json(config_file)
                 space = Space(dimensions=[SPACE_BOUNDS] * n_dim, functions=functions, n_points=N_POINTS, criticality_thresholds=CRITICALITY_THRESHOLDS)
-                if dimension_str == "2D":
-                    # space.visualizer.plot_3d_two_varied()
-                    space.visualizer.plot_3d_two_varied(save_path="output/plot", format="png")
-                    space.visualizer.plot_top_down_2d()
+                # if dimension_str == "2D":
+                #     # space.visualizer.plot_3d_two_varied()
+                #     space.visualizer.plot_3d_two_varied(save_path="output/plot", format="png")
+                #     space.visualizer.plot_top_down_2d()
                 for method, eval_metrics in METHOD_TO_EVALUATIONS.items():
                     for run in range(1, N_RUNS + 1):
                         logging.info(f" Running {dimension_str} {config_file} - {method} - run: {run}")

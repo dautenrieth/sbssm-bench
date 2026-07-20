@@ -88,7 +88,7 @@ class ANNSelector(BaseModelSelector):
     """
 
     def __init__(
-        self, space, n_select, n_initial=100, n_epochs=10000, lr=1e-3
+        self, space, n_select, n_initial=100, n_epochs=10000, lr=1e-3, vis=False
     ):
         """
         Parameters
@@ -110,6 +110,7 @@ class ANNSelector(BaseModelSelector):
         self.n_initial = n_initial
         self.n_epochs = n_epochs
         self.lr = lr
+        self.vis = vis
 
     def _visualize_2d_prediction_3d(self, model, bounds: list[tuple],
                                     resolution: int = 100,
@@ -306,7 +307,7 @@ class ANNSelector(BaseModelSelector):
         best_model = SimpleANN(input_dim=dim, hidden_dim=best_result["hidden_dim"])
         best_model.load_state_dict(best_result["state_dict"])
 
-        if dim == 2:
+        if dim == 2 and self.vis:
             self._visualize_2d_prediction_3d(best_model, self.space.dimensions,
                 azim=-45, elev=45, sample_points=X_train.numpy(),
                 sample_values=y_train.squeeze().numpy())
